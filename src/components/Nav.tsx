@@ -9,13 +9,12 @@ export default function Nav({ active }: Props) {
   const go = (id: string) => {
     const smoother = ScrollSmoother.get()
     const target = `#${id}`
-    if (smoother) {
-      smoother.scrollTo(target, true, 'top top')
-      // lazy images loading mid-flight can shift the layout; settle with a second pass
-      window.setTimeout(() => smoother.scrollTo(target, true, 'top top'), 1000)
-    } else {
-      gsap.to(window, { scrollTo: target, duration: 1, ease: 'power3.inOut' })
-    }
+    const scroll = smoother
+      ? () => smoother.scrollTo(target, true, 'top top')
+      : () => gsap.to(window, { scrollTo: target, duration: 1, ease: 'power3.inOut', overwrite: true })
+    scroll()
+    // lazy images loading mid-flight can shift the layout; settle with a second pass
+    window.setTimeout(scroll, 1000)
   }
 
   return (

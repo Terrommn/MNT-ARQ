@@ -467,8 +467,48 @@ figure.fig figcaption.right {
     row-gap: 2px;
   }
 
+  /* Escala tipográfica móvil: los mínimos de escritorio no cabían en 360–430px
+     (MARYSEL/A, ACTUALMEN…, SUSTENTABILIDAD). Los topes igualan el valor de escritorio en 900px. */
+  .hero-title {
+    font-size: clamp(40px, 13vw, 121px);
+  }
+
+  .h-giant {
+    font-size: clamp(32px, 10.2vw, 99px);
+  }
+
+  .h-big {
+    font-size: clamp(28px, 8.2vw, 58px);
+  }
+
+  .h-med {
+    font-size: clamp(21px, 6.2vw, 32px);
+  }
+
+  .h-statement {
+    font-size: clamp(22px, 6.6vw, 41px);
+  }
+
+  .tulum-label {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+
+  .needs-list li {
+    font-size: clamp(15px, 4.4vw, 18px);
+  }
+
+  .cierre .quote {
+    font-size: clamp(20px, 5.8vw, 34px);
+  }
+
   .hero-kicker {
     top: 96px;
+  }
+
+  /* sin pin en móvil: la frase fluye con el scroll (sin padding lateral extra: ya lo pone .section) */
+  .manifesto {
+    min-height: auto;
+    padding: clamp(48px, 9vh, 130px) 0 clamp(24px, 4vh, 48px);
   }
 
   .grid-2,

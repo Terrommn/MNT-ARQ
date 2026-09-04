@@ -1,5 +1,5 @@
 import { useLayoutEffect, useState } from 'react'
-import { gsap, ScrollTrigger, ScrollSmoother, reducedMotion } from './lib/gsapSetup'
+import { gsap, ScrollTrigger, ScrollSmoother, reducedMotion, isTouch } from './lib/gsapSetup'
 import { NAV_SECTIONS } from './data/content'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
@@ -16,9 +16,11 @@ export default function App() {
   const [active, setActive] = useState('')
 
   useLayoutEffect(() => {
-    const smoother = reducedMotion()
-      ? null
-      : ScrollSmoother.create({
+    // En táctil el scroll sintético de ScrollSmoother se traba (iOS Safari); usamos scroll nativo.
+    const smoother =
+      reducedMotion() || isTouch()
+        ? null
+        : ScrollSmoother.create({
           wrapper: '#smooth-wrapper',
           content: '#smooth-content',
           smooth: 1.2,
@@ -36,9 +38,11 @@ export default function App() {
       }),
     )
 
-    // refresh once every image has loaded so trigger positions stay exact
+    // refresh once images have loaded so trigger positions stay exact
+    // (debounced: decenas de imágenes lazy cargando en cadena disparaban un refresh por cada una)
+    const refresh = gsap.delayedCall(0.2, () => ScrollTrigger.refresh()).pause()
     const imgs = gsap.utils.toArray<HTMLImageElement>('#smooth-content img')
-    const onLoad = () => ScrollTrigger.refresh()
+    const onLoad = () => refresh.restart(true)
     imgs.forEach((img) => {
       if (!img.complete) img.addEventListener('load', onLoad, { once: true })
     })
@@ -46,6 +50,7 @@ export default function App() {
     return () => {
       triggers.forEach((t) => t.kill())
       smoother?.kill()
+      refresh.kill()
       imgs.forEach((img) => img.removeEventListener('load', onLoad))
     }
   }, [])

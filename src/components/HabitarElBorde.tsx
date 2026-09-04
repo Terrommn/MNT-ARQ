@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { gsap, SplitText, reducedMotion } from '../lib/gsapSetup'
+import { gsap, SplitText, reducedMotion, isTouch } from '../lib/gsapSetup'
 import SplitHeading from './SplitHeading'
 import RevealImage from './RevealImage'
 import { TEXTS } from '../data/content'
@@ -41,22 +41,19 @@ export default function HabitarElBorde() {
         )
       })
 
-      // pinned manifesto: words light up as you scrub through
+      // manifesto: words light up as you scrub through
       const manifesto = manifestoRef.current
       if (manifesto) {
-        const quote = manifesto.querySelector('.h-statement')
+        const quote = manifesto.querySelector<HTMLElement>('.h-statement')
         const split = SplitText.create(quote, { type: 'words', wordsClass: 'word' })
         gsap.to(split.words, {
           opacity: 1,
           stagger: 0.06,
           ease: 'none',
-          scrollTrigger: {
-            trigger: manifesto,
-            start: 'top top',
-            end: '+=140%',
-            pin: true,
-            scrub: 0.4,
-          },
+          scrollTrigger: isTouch()
+            ? // móvil: sin pin (se sentía "trabado"); las palabras se encienden mientras la frase cruza la pantalla
+              { trigger: quote, start: 'top 85%', end: 'bottom 45%', scrub: 0.4 }
+            : { trigger: manifesto, start: 'top top', end: '+=140%', pin: true, scrub: 0.4 },
         })
       }
     }, root)

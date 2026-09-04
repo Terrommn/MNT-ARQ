@@ -10,7 +10,7 @@ export default function Hero() {
     const ctx = gsap.context(() => {
       const title = el.querySelector('.hero-title')
       SplitText.create(title, {
-        type: 'chars,lines',
+        type: 'chars,words,lines',
         mask: 'lines',
         autoSplit: true,
         onSplit: (self) =>
