@@ -12,12 +12,14 @@ export default function Cierre() {
       </div>
       <div className="who">
         <p className="name">{CONTACT.name}</p>
+        <p className="contact-label">Contáctame</p>
         <p className="contact">
           {CONTACT.phone} ·{' '}
           <a href={`mailto:${CONTACT.email}`} style={{ color: 'inherit' }}>
             {CONTACT.email}
-          </a>{' '}
-          ·
+          </a>
+          {/* nbsp: el punto final no se baja solo a otra línea en móvil */}
+          {'\u00a0·'}
         </p>
       </div>
     </footer>

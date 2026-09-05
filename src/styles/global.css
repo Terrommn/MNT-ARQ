@@ -446,8 +446,17 @@ figure.fig figcaption.right {
   text-transform: uppercase;
 }
 
+.cierre .who .contact-label {
+  margin-top: clamp(18px, 2.5vh, 32px);
+  font-size: clamp(12px, 1.1vw, 16px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
 .cierre .who .contact {
-  margin-top: 10px;
+  margin-top: 6px;
   font-size: clamp(16px, 1.8vw, 28px);
   font-weight: 500;
 }
